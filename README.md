@@ -2,7 +2,7 @@
 
 > 单人第一人称写实恐怖射击 Demo ｜ Unreal Engine 5.9 ｜ 独立策划 / 开发：张明康
 
-**作品链接**：[GitHub 源码与策划案](https://github.com/zmk86/QuarantineZone13) ｜ [B站实机演示视频（1 分 24 秒）](https://www.bilibili.com/video/BV1T62KzAEhz/)
+**作品链接**：[GitHub 源码与策划案](https://github.com/zmk86/QuarantineZone13) ｜ [B站实机演示视频（1 分 24 秒）](https://www.bilibili.com/video/BV1T62KzAEhz/) ｜ [Windows 可玩包下载（百度网盘，提取码 95cg）](https://pan.baidu.com/s/1UT3iO0ygpTmMjKoWNOuaUg?pwd=95cg)
 
 《隔离区13》是一款以被封锁医院为舞台的单人第一人称恐怖射击 Demo。玩家只有两条命、没有自动回血，要用一把 AG14W 突击步枪、近战与破片手雷，清空住院部的 50 只感染者；两条命耗尽则隔离失败并重开。
 
@@ -116,7 +116,7 @@ QuarantineZone13/
 
 - 完整工程约 20+ GB（其中 `Content` 约 10.5 GB），打包版 Windows 压缩包约 1.7 GB，均不适合直接提交普通 Git 仓库。
 - **实机演示视频**：[《隔离区13》UE5 独立开发实机演示｜写实恐怖僵尸 FPS（求职作品集）](https://www.bilibili.com/video/BV1T62KzAEhz/)（B站，1 分 24 秒）
-- **可玩版本**：可联系作者获取 Windows 打包版（约 1.7 GB）。
+- **可玩版本（Windows 打包版，约 1.7 GB）**：[百度网盘下载](https://pan.baidu.com/s/1UT3iO0ygpTmMjKoWNOuaUg?pwd=95cg)（提取码：95cg，永久有效）
 - **从源码构建**：安装 Unreal Engine 5.9 → 将工程 `Content/` 放入同级目录 → 右键 `QuarantineZone13.uproject` 生成工程文件 → 用 UE 5.9 打开或执行 Windows Shipping 打包。
 
 ## 第三方资源与授权声明
