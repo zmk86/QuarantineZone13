@@ -1,0 +1,20 @@
+# Unreal Engine generated / local-only
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+
+# Local-only config (pak signing keys / credentials)
+Config/DefaultCrypto.ini
+
+# OS
+.DS_Store
+Thumbs.db
