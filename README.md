@@ -2,6 +2,8 @@
 
 > 单人第一人称写实恐怖射击 Demo ｜ Unreal Engine 5.9 ｜ 独立策划 / 开发：张明康
 
+**作品链接**：[GitHub 源码与策划案](https://github.com/zmk86/QuarantineZone13) ｜ [B站实机演示视频（1 分 24 秒）](https://www.bilibili.com/video/BV1T62KzAEhz/)
+
 《隔离区13》是一款以被封锁医院为舞台的单人第一人称恐怖射击 Demo。玩家只有两条命、没有自动回血，要用一把 AG14W 突击步枪、近战与破片手雷，清空住院部的 50 只感染者；两条命耗尽则隔离失败并重开。
 
 本项目为个人求职作品集项目：**独立完成**核心循环与规则、数值模型、50 只感染者的点位编排、全套 UI 与状态机、音频分层调优、试玩迭代与 Windows 打包。
@@ -54,7 +56,7 @@ stateDiagram-v2
 
 - 玩家：1000 生命、2 条命、不自动回血；第一条命死亡保留已击杀数与计时，重新部署继续；最后一条命耗尽后 4.6 秒重载整局并回到主菜单。
 - 武器：AG14W 突击步枪，30 发弹匣、800 发/分；单发伤害头部 50 / 躯干 25 / 四肢 12.5（头部与四肢伤害差 4 倍）。
-- 近战：2 米范围、999 伤害、不消耗弹药，可一击放倒包括精英在内的任意类型感染者。
+- 近战：2 米范围、999 伤害、不消耗弹药（非精英 / 精英均可一击击杀，按最终构建口径）。
 - 手雷：350–420 径向伤害、4.5–5.0 米半径，墙体与掩体阻断伤害，也会炸伤玩家自己。
 
 ### 关卡与节奏编排
@@ -79,7 +81,7 @@ stateDiagram-v2
 
 ## 技术实现
 
-- **C++ 状态机**：`Source/QuarantineZone13/QZObjectiveHUD.h / .cpp`（`AQZObjectiveHUD : public AHUD`）集中管理 Menu / Intro / Playing / Dead / Victory 五个状态与暂停子状态，统一 UI 绘制、输入解锁时机、计时、击杀计数与 `ReloadLevel` 出口。
+- **C++ 状态机**：`Source/QuarantineZone13/QZObjectiveHUD.h / .cpp`（`AQZObjectiveHUD : public AHUD`，Canvas 绘制部分拆为 `QZObjectiveHUD_UI.inl`）集中管理 Menu / Intro / Playing / Dead / Victory 五个状态与暂停子状态，统一 UI 绘制、输入解锁时机、计时、击杀计数与 `ReloadLevel` 出口。
 - **Blueprint / UMG**：感染者的部位伤害、近战、手雷、AI 接入、玩家生命与武器逻辑基于 Realistic Assault Rifle Template、Monster AI Kit 与 UrbanZombie3 资源包在引擎内搭建。
 - **Python 编辑器脚本**：用于批量资源检查与迭代辅助。
 - **工程结构**：单模块 `QuarantineZone13`，依赖 `Core / CoreUObject / Engine / InputCore / ApplicationCore / UMG / Slate / SlateCore`。
@@ -96,6 +98,7 @@ QuarantineZone13/
 │       ├── QuarantineZone13.Build.cs
 │       ├── QuarantineZone13.cpp
 │       ├── QZObjectiveHUD.cpp
+│       ├── QZObjectiveHUD_UI.inl
 │       └── QZObjectiveHUD.h
 ├── Config/
 │   ├── DefaultEngine.ini
@@ -112,7 +115,8 @@ QuarantineZone13/
 本仓库为**轻量作品集仓库**：只包含源码、配置与策划文档，不含 `Content/`、`Build/`、`Binaries/`、`Intermediate/`、`Saved/` 等目录。
 
 - 完整工程约 20+ GB（其中 `Content` 约 10.5 GB），打包版 Windows 压缩包约 1.7 GB，均不适合直接提交普通 Git 仓库。
-- **可玩版本与实机演示**：可联系作者获取 Windows 打包版；后续会补充演示视频链接。
+- **实机演示视频**：[《隔离区13》UE5 独立开发实机演示｜写实恐怖僵尸 FPS（求职作品集）](https://www.bilibili.com/video/BV1T62KzAEhz/)（B站，1 分 24 秒）
+- **可玩版本**：可联系作者获取 Windows 打包版（约 1.7 GB）。
 - **从源码构建**：安装 Unreal Engine 5.9 → 将工程 `Content/` 放入同级目录 → 右键 `QuarantineZone13.uproject` 生成工程文件 → 用 UE 5.9 打开或执行 Windows Shipping 打包。
 
 ## 第三方资源与授权声明
@@ -127,3 +131,5 @@ QuarantineZone13/
 求职方向：游戏策划（系统 / 战斗 / 关卡）
 
 邮箱：3354411740@qq.com
+
+GitHub：https://github.com/zmk86 ｜ 实机演示：https://www.bilibili.com/video/BV1T62KzAEhz/
